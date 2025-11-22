@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator sastojaka za kobasice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .input-section {
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 1.2em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.2em;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .recipe-selector {
+            margin-bottom: 20px;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .meat-options {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .meat-options-title {
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .radio-option label {
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .results {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .results h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .ingredient-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .ingredient {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ingredient:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .ingredient-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .ingredient-amount {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .total-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-label {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .total-amount {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .kulen-option {
+            background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥩 Kalkulator za kobasice</h1>
+            <p>Automatski izračun sastojaka na osnovu kilaže</p>
+        </div>
+        
+        <div class="content">
+            <div class="input-section">
+                <div class="recipe-selector">
+                    <label for="recipe">Izaberite recept:</label>
+                    <select id="recipe" onchange="calculateIngredients()">
+                        <option value="traditional">Slovačka tradicionalna domaća kobasica</option>
+                        <option value="spicy">Slovačka ljuta kobasica</option>
+                        <option value="mild">Slovačka blaga kobasica</option>
+                        <option value="kulen">Kulen</option>
+                    </select>
+                </div>
+
+                <div class="meat-options">
+                    <div class="meat-options-title">Tip mesa:</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="withBeef" name="meatType" value="withBeef" checked onchange="calculateIngredients()">
+                            <label for="withBeef">Sa junećim mesom</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="porkOnly" name="meatType" value="porkOnly" onchange="calculateIngredients()">
+                            <label for="porkOnly">Samo svinjsko meso</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="weight">Unesite kilažu mesa (kg):</label>
+                    <input type="number" id="weight" placeholder="npr. 10" step="0.5" min="0" oninput="calculateIngredients()">
+                </div>
+            </div>
+            
+            <div id="results" class="results hidden">
+                <h2>Potrebni sastojci</h2>
+                <div id="ingredientList" class="ingredient-list"></div>
+                <div class="total-section">
+                    <span class="total-label">Ukupna težina sastojaka:</span>
+                    <span id="totalWeight" class="total-amount"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Recepti sa procentima
+        const recipes = {
+            traditional: {
+                name: 'Slovačka tradicionalna domaća kobasica',
+                ingredientsWithBeef: {
+                    'Svinjsko meso (70% mesa, 30% masnoće)': 85,
+                    'Juneće meso': 15,
+                    'So': 2,
+                    'Beli luk (sitno seckan)': 0.5,
+                    'Crvena paprika': 1.5,
+                    'Crni biber (mleven)': 0.4,
+                    'Kim': 0.3
+                },
+                ingredientsPorkOnly: {
+                    'Svinjsko meso (70% mesa, 30% masnoće)': 100,
+                    'So': 2,
+                    'Beli luk (sitno seckan)': 0.5,
+                    'Crvena paprika': 1.5,
+                    'Crni biber (mleven)': 0.4,
+                    'Kim': 0.3
+                }
+            },
+            spicy: {
+                name: 'Slovačka ljuta kobasica',
+                ingredientsWithBeef: {
+                    'Svinjsko meso (70% mesa, 30% masnoće)': 80,
+                    'Juneće meso': 20,
+                    'So': 2.2,
+                    'Beli luk (sitno seckan)': 0.8,
+                    'Ljuta paprika': 2,
+                    'Crvena paprika': 1,
+                    'Crni biber (mleven)': 0.4,
+                    'Cayenne biber': 0.3,
+                    'Kim': 0.3
+                },
+                ingredientsPorkOnly: {
+                    'Svinjsko meso (70% mesa, 30% masnoće)': 100,
+                    'So': 2.2,
+                    'Beli luk (sitno seckan)': 0.8,
+                    'Ljuta paprika': 2,
+                    'Crvena paprika': 1,
+                    'Crni biber (mleven)': 0.4,
+                    'Cayenne biber': 0.3,
+                    'Kim': 0.3
+                }
+            },
+            mild: {
+                name: 'Slovačka blaga kobasica',
+                ingredientsWithBeef: {
+                    'Svinjsko meso (60% mesa, 40% masnoće)': 80,
+                    'Juneće meso': 20,
+                    'So': 1.8,
+                    'Beli luk (sitno seckan)': 0.3,
+                    'Slatka paprika': 1.5,
+                    'Crni biber (mleven)': 0.4,
+                    'Kim': 0.3,
+                    'Muskatni orah': 0.1
+                },
+                ingredientsPorkOnly: {
+                    'Svinjsko meso (60% mesa, 40% masnoće)': 100,
+                    'So': 1.8,
+                    'Beli luk (sitno seckan)': 0.3,
+                    'Slatka paprika': 1.5,
+                    'Crni biber (mleven)': 0.4,
+                    'Kim': 0.3,
+                    'Muskatni orah': 0.1
+                }
+            },
+            kulen: {
+                name: 'Kulen',
+                ingredientsWithBeef: {
+                    'Svinjsko meso (kvalitetno, sa malo masnoće)': 100,
+                    'So': 2.2,
+                    'Crvena paprika (kvalitetna)': 2.5,
+                    'Beli luk (sitno seckan)': 0.5,
+                    'Crni biber (mleven)': 0.4,
+                    'Kim': 0.3,
+                    'Šećer': 0.1,
+                    'Rum': 0.5
+                },
+                ingredientsPorkOnly: {
+                    'Svinjsko meso (kvalitetno, sa malo masnoće)': 100,
+                    'So': 2.2,
+                    'Crvena paprika (kvalitetna)': 2.5,
+                    'Beli luk (sitno seckan)': 0.5,
+                    'Crni biber (mleven)': 0.4,
+                    'Kim': 0.3,
+                    'Šećer': 0.1,
+                    'Rum': 0.5
+                }
+            }
+        };
+
+        function calculateIngredients() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const recipeType = document.getElementById('recipe').value;
+            const meatType = document.querySelector('input[name="meatType"]:checked').value;
+            
+            if (!weight || weight <= 0) {
+                document.getElementById('results').classList.add('hidden');
+                return;
+            }
+            
+            const recipe = recipes[recipeType];
+            const ingredients = meatType === 'withBeef' ? recipe.ingredientsWithBeef : recipe.ingredientsPorkOnly;
+            
+            const ingredientList = document.getElementById('ingredientList');
+            ingredientList.innerHTML = '';
+            
+            let totalCalculated = 0;
+            
+            for (const [ingredient, percentage] of Object.entries(ingredients)) {
+                const amount = (weight * percentage / 100);
+                totalCalculated += amount;
+                
+                const ingredientDiv = document.createElement('div');
+                ingredientDiv.className = 'ingredient';
+                if (recipeType === 'kulen' && ingredient.includes('paprika')) {
+                    ingredientDiv.classList.add('kulen-highlight');
+                }
+                
+                let displayAmount;
+                if (ingredient === 'Rum') {
+                    // Prikaži rum u dl
+                    displayAmount = formatLiquid(amount);
+                } else {
+                    displayAmount = formatAmount(amount);
+                }
+                
+                ingredientDiv.innerHTML = `
+                    <span class="ingredient-name">${ingredient}</span>
+                    <span class="ingredient-amount">${displayAmount}</span>
+                `;
+                ingredientList.appendChild(ingredientDiv);
+            }
+            
+            document.getElementById('totalWeight').textContent = formatAmount(totalCalculated);
+            document.getElementById('results').classList.remove('hidden');
+        }
+        
+        function formatAmount(amount) {
+            if (amount >= 1) {
+                return amount.toFixed(2) + ' kg';
+            } else {
+                return (amount * 1000).toFixed(0) + ' g';
+            }
+        }
+        
+        function formatLiquid(amount) {
+            // Pretvaramo kg u dl (0.5% = 0.5dl na 10kg)
+            const dl = amount * 10;
+            if (dl >= 1) {
+                return dl.toFixed(1) + ' dl';
+            } else {
+                return (dl * 100).toFixed(0) + ' ml';
+            }
+        }
+    </script>
+</body>
+</html>
